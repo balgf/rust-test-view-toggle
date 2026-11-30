@@ -39,8 +39,7 @@ It intentionally ignores:
 
 ## Installation
 
-- **Latest `.vsix` (updated on every push to `main`)**: Download [rust-test-view-toggle.vsix](https://github.com/balgf/rust-test-view-toggle/releases/download/latest/rust-test-view-toggle.vsix) from the [Latest Release](https://github.com/balgf/rust-test-view-toggle/releases/tag/latest), open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`), and run **Extensions: Install from VSIX...**.
-- **VS Code Marketplace / Open VSX** *(once published)*: Search for **Rust Test View Toggle** (`balgf.rust-test-view-toggle`) in the Extensions view (`Cmd+Shift+X` / `Ctrl+Shift+X`).
+Download the latest [rust-test-view-toggle.vsix](https://github.com/balgf/rust-test-view-toggle/releases/download/latest/rust-test-view-toggle.vsix) from the [Latest Release](https://github.com/balgf/rust-test-view-toggle/releases/tag/latest) (rebuilt automatically on every push to `main`), open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`), and run **Extensions: Install from VSIX...**.
 
 ## Usage
 
@@ -84,8 +83,7 @@ npx --yes @vscode/vsce package
 rust-test-view-toggle/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml           # Build, test, and VSIX packaging verification
-│       └── release.yml      # Tag-based publishing to VS Code Marketplace & Open VSX
+│       └── ci.yml           # Build, test, and update latest VSIX GitHub Release
 ├── .vscode/
 │   ├── launch.json          # Extension Development Host debug configuration
 │   └── tasks.json           # Background esbuild watch task

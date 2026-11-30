@@ -2,7 +2,7 @@
   "name": "rust-test-view-toggle",
   "displayName": "Rust Test View Toggle",
   "description": "Quickly toggle between All, Code Only, and Tests Only views in Rust (.rs) files.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "balgf",
   "license": "MIT",
   "author": {

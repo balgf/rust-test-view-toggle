@@ -38,16 +38,12 @@ npm test        # Run all unit tests (detector, view planning, view state)
 - Ensure `npm run build` and `npm test` pass with zero errors before opening a PR.
 - Keep `src/detector.ts`, `src/viewPlan.ts`, and `src/viewState.ts` free of direct `vscode` imports so they remain fast and directly testable in Node.
 
-## Releasing (Maintainers)
+## Automated VSIX Builds
 
-Tag-based publishing is automated via `.github/workflows/release.yml`:
+Every push to `main` runs `.github/workflows/ci.yml`, which type-checks, builds, runs all unit tests, packages `rust-test-view-toggle.vsix`, and updates the rolling `latest` GitHub Release automatically using GitHub's built-in `GITHUB_TOKEN`.
 
-1. Configure repository secrets on GitHub:
-   - `VSCE_PAT`: Azure DevOps Personal Access Token with **Marketplace (Manage)** scope for VS Code Marketplace.
-   - `OVSX_PAT`: Personal Access Token from [open-vsx.org](https://open-vsx.org/) for Open VSX (Antigravity IDE / Cursor / VSCodium).
-2. Update `version` in `package.json` and add an entry in `CHANGELOG.md`.
-3. Commit, tag `vX.Y.Z` (matching `package.json`), and push the tag:
-   ```bash
-   git tag v0.1.0
-   git push origin main --tags
-   ```
+When bumping the version:
+
+1. Update `version` in `package.json` and `package-lock.json`.
+2. Add a corresponding entry in `CHANGELOG.md`.
+3. Commit and push to `main` to publish the updated `.vsix`.
