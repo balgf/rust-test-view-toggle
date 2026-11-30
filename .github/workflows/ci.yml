@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -32,12 +36,58 @@ jobs:
       - name: Run unit tests
         run: npm test
 
-      - name: Verify VSIX packaging
-        run: npx --yes @vscode/vsce package
+      - name: Package VSIX
+        run: npx --yes @vscode/vsce package --out rust-test-view-toggle.vsix
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: rust-test-view-toggle-vsix
-          path: '*.vsix'
+          path: rust-test-view-toggle.vsix
           retention-days: 14
+
+  update-latest-vsix:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download built VSIX
+        uses: actions/download-artifact@v4
+        with:
+          name: rust-test-view-toggle-vsix
+
+      - name: Update latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          SHORT_SHA="${GITHUB_SHA::7}"
+          cat <<EOF > release-notes.md
+          Automated build from \`main\` (\`${SHORT_SHA}\`, v${VERSION}).
+
+          Download \`rust-test-view-toggle.vsix\` below and install it in VS Code or Antigravity IDE via **Extensions: Install from VSIX...**.
+          EOF
+
+          git tag -f latest "$GITHUB_SHA"
+          git push -f origin refs/tags/latest
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest rust-test-view-toggle.vsix --clobber
+            gh release edit latest \
+              --title "Latest Build (v${VERSION})" \
+              --notes-file release-notes.md \
+              --latest
+          else
+            gh release create latest rust-test-view-toggle.vsix \
+              --title "Latest Build (v${VERSION})" \
+              --notes-file release-notes.md \
+              --latest
+          fi

@@ -39,8 +39,8 @@ It intentionally ignores:
 
 ## Installation
 
-- **VS Code Marketplace / Open VSX**: Search for **Rust Test View Toggle** (`balgf.rust-test-view-toggle`) in the Extensions view (`Cmd+Shift+X` / `Ctrl+Shift+X`).
-- **From a `.vsix` package**: Download or build the `.vsix` file, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`), and run **Extensions: Install from VSIX...**.
+- **Latest `.vsix` (updated on every push to `main`)**: Download [rust-test-view-toggle.vsix](https://github.com/balgf/rust-test-view-toggle/releases/download/latest/rust-test-view-toggle.vsix) from the [Latest Release](https://github.com/balgf/rust-test-view-toggle/releases/tag/latest), open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`), and run **Extensions: Install from VSIX...**.
+- **VS Code Marketplace / Open VSX** *(once published)*: Search for **Rust Test View Toggle** (`balgf.rust-test-view-toggle`) in the Extensions view (`Cmd+Shift+X` / `Ctrl+Shift+X`).
 
 ## Usage
 
