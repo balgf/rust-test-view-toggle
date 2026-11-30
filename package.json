@@ -1,0 +1,135 @@
+{
+  "name": "rust-test-view-toggle",
+  "displayName": "Rust Test View Toggle",
+  "description": "Quickly toggle between All, Code Only, and Tests Only views in Rust (.rs) files.",
+  "version": "0.1.0",
+  "publisher": "balgf",
+  "license": "MIT",
+  "author": {
+    "name": "Bal Fernandez",
+    "email": "bgfernand@gmail.com",
+    "url": "https://github.com/balgf"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/balgf/rust-test-view-toggle.git"
+  },
+  "homepage": "https://github.com/balgf/rust-test-view-toggle#readme",
+  "bugs": {
+    "url": "https://github.com/balgf/rust-test-view-toggle/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1E1E24",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "rust",
+    "test",
+    "tests",
+    "fold",
+    "folding",
+    "view",
+    "toggle"
+  ],
+  "activationEvents": [
+    "onLanguage:rust"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rustView.all",
+        "title": "Show All",
+        "category": "Rust View",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "rustView.code",
+        "title": "Show Code Only",
+        "category": "Rust View",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "rustView.test",
+        "title": "Show Tests Only",
+        "category": "Rust View",
+        "icon": "$(beaker)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "rustView.all",
+          "when": "resourceExtname == .rs",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rustView.code",
+          "when": "resourceExtname == .rs",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rustView.test",
+          "when": "resourceExtname == .rs",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "rustView.all",
+          "when": "resourceExtname == .rs"
+        },
+        {
+          "command": "rustView.code",
+          "when": "resourceExtname == .rs"
+        },
+        {
+          "command": "rustView.test",
+          "when": "resourceExtname == .rs"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "rustView.all",
+        "key": "ctrl+k alt+a",
+        "mac": "cmd+k alt+a",
+        "when": "editorTextFocus && resourceExtname == .rs"
+      },
+      {
+        "command": "rustView.code",
+        "key": "ctrl+k alt+c",
+        "mac": "cmd+k alt+c",
+        "when": "editorTextFocus && resourceExtname == .rs"
+      },
+      {
+        "command": "rustView.test",
+        "key": "ctrl+k alt+t",
+        "mac": "cmd+k alt+t",
+        "when": "editorTextFocus && resourceExtname == .rs"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node esbuild.mjs --production",
+    "build:dev": "npm run typecheck && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test": "tsc -p tsconfig.test.json && node --test \"out-test/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
